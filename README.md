@@ -18,6 +18,27 @@
 
 ---
 
+## 在线演示
+
+**<https://hxxc2333.github.io/suibe-ecommerce/>**
+
+这是给不装环境的读者（比如面试官）准备的纯前端版本：商品、注册登录、购物车都跑在浏览器里，数据存在 `localStorage`，不连数据库。
+
+- 演示账号 `demo` / `demo123456`，也可以自己注册一个
+- 因为换成本地假数据，刷新/换设备后数据会重置；真实后端版请按下文在本地启动
+- 这不是另一套代码：同一份前端，打包时加 `VUE_APP_DEMO=1` 就用 `src/api/demo.js` 里的 axios adapter 顶替后端，业务代码与样式完全一致
+- 静态产物发布在 `gh-pages` 分支，重新生成：
+
+```powershell
+cd front
+$env:VUE_APP_DEMO='1'
+$env:VUE_APP_PUBLIC_PATH='/suibe-ecommerce/'
+npm run build -- --dest ..\_archive\pages\suibe-ecommerce
+# 再把 index.html 复制一份成 404.html（history 路由回退）并放入空的 .nojekyll，推到 gh-pages 分支
+```
+
+---
+
 ## 一、技术栈
 
 | 层 | 技术 |

@@ -33,7 +33,8 @@ const routes = [{
 }]
 
 const router = createRouter({
-    history: createWebHistory(), routes
+    // BASE_URL 由 vue.config.js 的 publicPath 决定：本地是 /，部署到 GitHub Pages 子路径时是 /suibe-ecommerce/
+    history: createWebHistory(process.env.BASE_URL), routes
 })
 
 router.afterEach((to) => {

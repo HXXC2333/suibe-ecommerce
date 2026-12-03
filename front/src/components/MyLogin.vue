@@ -36,6 +36,9 @@
           <button :disabled="submitting" class="button is-primary" type="submit">
             {{ submitting ? '登录中…' : '登录' }}
           </button>
+          <p v-if="isDemo" class="help has-text-grey mt-3">
+            演示账号：<b>demo</b> / <b>demo123456</b>（也可以自己注册一个）
+          </p>
         </form>
         <div class="has-text-centered">
           <router-link class="has-text-info" to="/register"><p>还没有账户？点击注册！</p></router-link>
@@ -53,6 +56,7 @@ import axios from "@/api/index";
 import {useRoute, useRouter} from "vue-router";
 import {loadMe} from "@/auth";
 import {refreshCart} from "@/store/cart";
+import {isDemo} from "@/api/demo";
 
 const router = useRouter();
 const route = useRoute();

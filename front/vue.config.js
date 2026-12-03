@@ -2,6 +2,8 @@ const { defineConfig } = require('@vue/cli-service')
 
 module.exports = defineConfig({
   transpileDependencies: true,
+  // 部署到 GitHub Pages 这类子路径时，用 VUE_APP_PUBLIC_PATH 指定前缀（例如 /suibe-ecommerce/）
+  publicPath: process.env.VUE_APP_PUBLIC_PATH || '/',
   // 打包后的页面标题（路由切换后由 router.afterEach 覆盖）
   chainWebpack: (config) => {
     config.plugin('html').tap((args) => {
