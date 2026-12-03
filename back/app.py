@@ -5,6 +5,8 @@ from flask import Flask, abort, jsonify, request, send_from_directory
 from flask_cors import CORS
 
 from api.auth import bp as auth_bp
+from api.cart import bp as cart_bp
+from api.products import bp as products_bp
 from config import Config
 from db import db
 
@@ -21,6 +23,8 @@ def create_app(config_object=Config):
     )
     db.init_app(app)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(products_bp)
+    app.register_blueprint(cart_bp)
 
     @app.get("/api/health")
     def health():

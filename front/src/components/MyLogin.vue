@@ -50,10 +50,12 @@
 import {reactive, ref} from "vue";
 import {ElMessage} from "element-plus";
 import axios from "@/api/index";
-import {useRouter} from "vue-router";
+import {useRoute, useRouter} from "vue-router";
 import {loadMe} from "@/auth";
+import {refreshCart} from "@/store/cart";
 
 const router = useRouter();
+const route = useRoute();
 const submitting = ref(false);
 const logForm = reactive({
   username: '',
@@ -104,7 +106,10 @@ const LogFunc = async () => {
     logForm.username = '';
     logForm.password = '';
     await loadMe();
-    await router.push('/index');
+    await refreshCart();
+    // 从购物车等页面跳过来时，登录后回到原来的位置
+    const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/index';
+    await router.push(redirect.startsWith('/') ? redirect : '/index');
   } catch (error) {
     // 后端出错时会把原因放在 msg 里
     const errorMsg = error.response?.data?.msg || '登录失败，请稍后重试';

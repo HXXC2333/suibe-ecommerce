@@ -3,12 +3,22 @@ import { createRouter, createWebHistory } from 'vue-router'
 import MainPage from '@/components/MyIndex.vue'
 import MyLogin from '@/components/MyLogin.vue'
 import MyReg from '@/components/MyReg.vue'
+import ProductList from '@/components/ProductList.vue'
+import CartPage from '@/components/Cart.vue'
 
 const routes = [{
     path: '/', redirect: '/index'
 }, {
     path: '/index', component: MainPage, meta: {
         title: "主页"
+    }
+}, {
+    path: '/products', component: ProductList, meta: {
+        title: "商品"
+    }
+}, {
+    path: '/cart', component: CartPage, meta: {
+        title: "购物车"
     }
 }, {
     path: '/login', component: MyLogin, meta: {
@@ -18,6 +28,8 @@ const routes = [{
     path: '/register', component: MyReg, meta: {
         title: "注册"
     }
+}, {
+    path: '/:pathMatch(.*)*', redirect: '/index'
 }]
 
 const router = createRouter({

@@ -1,115 +1,14 @@
 <template>
-  <nav aria-label="main navigation" class="navbar is-link" role="navigation">
-
-    <div id="navbarBasicExample1" class="navbar-menu">
-
-      <div class="navbar-start">
-        <router-link class="navbar-item" to="/index">
-          Home
-        </router-link>
-        <a class="navbar-item">
-          购物车
-        </a>
-        <div class="navbar-item has-dropdown is-hoverable">
-          <a class="navbar-link">
-            我
-          </a>
-          <div class="navbar-dropdown">
-            <a class="navbar-item">
-              个人信息
-            </a>
-            <a class="navbar-item is-selected">
-              我的收藏
-            </a>
-            <a class="navbar-item">
-              我的订单
-            </a>
-            <hr class="navbar-divider">
-            <a class="navbar-item">
-              Report an issue
-            </a>
-          </div>
-        </div>
-        <!--  居中搜索框 -->
-        <div class="navbar-center">
-
-          <div class="search-container">
-            <div class="control is-expanded">
-              <input class="input" placeholder="搜索..." type="text"/>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="navbar-end">
-        <div class="navbar-item">
-          <div class="buttons">
-            <!-- 登录后显示用户名和退出，未登录显示注册/登入 -->
-            <template v-if="auth.user">
-              <span class="navbar-item">你好，{{ auth.user.username }}</span>
-              <button class="button is-light" @click="handleLogout">退出</button>
-            </template>
-            <template v-else>
-              <router-link class="button is-primary" to="/register">
-                <strong>注册</strong>
-              </router-link>
-              <router-link class="button is-light" to="/login">
-                登入
-              </router-link>
-            </template>
-          </div>
-        </div>
-      </div>
-    </div>
-  </nav>
-  <!--导航栏1 end-->
-
-  <!--导航栏2 start-->
-  <nav id="navbar2" aria-label="main navigation" class="navbar is-dark" role="navigation">
-    <div id="navbarBasicExample2" class="navbar-menu">
-      <div class="navbar-start">
-        <a class="navbar-item">
-          学习用品
-        </a>
-        <a class="navbar-item">
-          日用品
-        </a>
-        <a class="navbar-item">
-          衣服
-        </a>
-        <a class="navbar-item">
-          食品
-        </a>
-        <a class="navbar-item">
-          家具
-        </a>
-        <a class="navbar-item">
-          家电
-        </a>
-        <a class="navbar-item">
-          电脑
-        </a>
-        <a class="navbar-item">
-          鞋子
-        </a>
-        <a class="navbar-item">
-          手机
-        </a>
-      </div>
-    </div>
-  </nav>
-  <!--导航栏2 end-->
+  <NavBar/>
 
   <div class="columns is-gapless"> <!-- 使用Bulma的列布局 -->
 
     <!--左侧图片 start-->
     <div class="column is-one-quarter"> <!-- 左侧盒子占1/4宽度 -->
-      <div class="box custom-box1" style="background-color: #0b54dc">门店页面</div>
-      <div class="box custom-box2">商品页面</div>
-      <div class="box custom-box3">618促销活动</div>
-      <div class="box custom-box4">XXX活动</div>
+      <div class="box custom-box1" style="background-color: #0b54dc" @click="router.push('/products')">门店页面</div>
+      <div class="box custom-box2" @click="router.push('/products')">商品页面</div>
+      <div class="box custom-box3" @click="router.push('/products')">限时秒杀</div>
+      <div class="box custom-box4" @click="router.push('/products')">新品上架</div>
       <!--左侧图片 end-->
 
     </div>
@@ -168,6 +67,7 @@
             >
               &gt;
             </button>
+
           </div>
         </div>
         <!--轮播图 end-->
@@ -182,46 +82,59 @@
     <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;精选好物推荐</p>
   </div>
 
-  <div class="goods">
-    <div v-for="n in 5" :key="'row1-' + n" class="box" :class="'custom-box' + (4 + n)">
-      <img :src="shoesImage" class="box-img" alt="商品图">
-      <p>示例示例示例</p>
-      <h>¥</h>
-      <strong>1000.00</strong>
+  <div class="likes-grid">
+    <div v-if="productsLoading" class="empty">商品加载中…</div>
+    <div v-else-if="!products.length" class="empty">
+      暂时没有商品数据
+      <div><router-link class="button is-link is-light" to="/products">去商品页看看</router-link></div>
+    </div>
+    <div v-else class="p-grid">
+      <div v-for="item in products" :key="item.id" class="p-card">
+        <img :src="item.image" :alt="item.name" @click="openProduct(item)">
+        <div class="p-body">
+          <div class="p-name" @click="openProduct(item)">{{ item.name }}</div>
+          <div class="p-foot">
+            <div class="p-price"><small>¥</small>{{ item.price.toFixed(2) }}</div>
+            <button class="btn-add" :disabled="item.stock <= 0" @click="add(item)">
+              {{ item.stock > 0 ? '加入购物车' : '已售罄' }}
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-
-  <div class="goods">
-    <div v-for="n in 5" :key="'row2-' + n" class="box" :class="'custom-box' + (4 + n)">
-      <img :src="shoesImage" class="box-img" alt="商品图">
-      <p>示例示例示例</p>
-      <h>¥</h>
-      <strong>1000.00</strong>
-    </div>
-  </div>
+  <!--猜你喜欢 end-->
 </template>
 
 <script>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { useRouter } from 'vue-router';
-import { auth, logout } from '@/auth';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { ElMessage } from 'element-plus';
+import NavBar from '@/components/NavBar.vue';
+import { auth } from '@/auth';
+import { addToCart } from '@/store/cart';
+import api from '@/api';
 import banner1 from '@/assets/img/banner-1.jpg';
 import banner2 from '@/assets/img/banner-2.jpg';
 import banner3 from '@/assets/img/banner-3.jpg';
 import banner4 from '@/assets/img/banner-4.jpg';
-import shoesImage from '@/assets/img/shoes.jpg';
 
 export default {
+  name: 'MyIndex',
+  components: { NavBar },
   setup() {
     const router = useRouter();
+    const route = useRoute();
     const currentIndex = ref(0);
     const timer = ref(null);
+    const products = ref([]);
+    const productsLoading = ref(false);
 
     const slides = ref([
-      { image: banner1, alt: '湖面晚霞', title: '示例1', description: '描述' },
-      { image: banner2, alt: '山峰', title: '示例2', description: '描述' },
-      { image: banner3, alt: '森林', title: '示例3', description: '描述' },
-      { image: banner4, alt: '海滩', title: '示例4', description: '描述' }
+      { image: banner1, alt: '湖面晚霞', title: '开学季', description: '学习用品 7 折起' },
+      { image: banner2, alt: '山峰', title: '秋日出行', description: '鞋服轻装上新' },
+      { image: banner3, alt: '森林', title: '家居焕新', description: '家具家电满 599 减 60' },
+      { image: banner4, alt: '海滩', title: '数码好物', description: '电脑手机配件精选' }
     ]);
     // 跳转到指定幻灯片
     const goToSlide = (index) => {
@@ -250,37 +163,66 @@ export default {
     const pauseAutoPlay = () => {
       if (timer.value) clearInterval(timer.value);
     };
-    const handleLogout = async () => {
-      await logout();
-      router.push('/index');
+
+    // 首页推荐位：取商品表里最新的 10 个
+    const fetchProducts = async () => {
+      productsLoading.value = true;
+      try {
+        const { data } = await api.get('/api/products', { params: { limit: 10 } });
+        products.value = data.items || [];
+      } catch (error) {
+        products.value = [];
+      } finally {
+        productsLoading.value = false;
+      }
     };
-    // 组件挂载时启动自动轮播
+
+    const openProduct = (item) => {
+      router.push({ path: '/products', query: { category: item.category } });
+    };
+
+    const add = async (item) => {
+      if (!auth.user) {
+        ElMessage.warning('请先登录再加入购物车');
+        router.push({ path: '/login', query: { redirect: route.fullPath } });
+        return;
+      }
+      const result = await addToCart(item.id, 1);
+      ElMessage[result.ok ? 'success' : 'error'](result.msg);
+    };
+
+    // 组件挂载时启动自动轮播并拉取推荐商品
     onMounted(() => {
       startAutoPlay();
+      fetchProducts();
     });
     // 组件卸载前清除定时器
     onBeforeUnmount(() => {
       pauseAutoPlay();
     });
+
     return {
+      router,
       auth,
-      shoesImage,
       currentIndex,
       slides,
+      products,
+      productsLoading,
       prevSlide,
       nextSlide,
       goToSlide,
       startAutoPlay,
       pauseAutoPlay,
-      handleLogout
+      openProduct,
+      add
     };
   }
 }
 </script>
 
-<style>
-@import "/src/components/css/style.css";
-@import "/src/components/css/my-bulma-project.css";
-@import "/src/components/css/viewport.css";
-@import "/src/components/css/search_box.css";
+<style scoped>
+.custom-box1,
+.custom-box2 {
+  cursor: pointer;
+}
 </style>

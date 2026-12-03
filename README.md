@@ -1,10 +1,14 @@
 # SUIBE 电商平台
 
-> HTML 与 JavaScript 程序设计课程项目（2025 年 6 月）——一个用 **Vue 3 + Flask + MySQL** 写出来的电商网站原型：注册 / 登录 / 首页商品展示。
+> HTML 与 JavaScript 程序设计课程项目（2025 年 6 月）——一个用 **Vue 3 + Flask + MySQL** 写出来的电商网站原型：注册 / 登录 / 商品浏览（分类、搜索、详情）/ 购物车（增删改、金额汇总）。
 >
-> 原始版本只能在 `localhost:5000` 一个端口打开，且注册登录存在 SQL 注入、密码明文 `print`、跨域写死 IP 等问题。本仓库是整理后的可运行版本，问题清单与修复说明见 [docs/项目说明书.md](docs/项目说明书.md)。
+> 原始版本只能在 `localhost:5000` 一个端口打开，且注册登录存在 SQL 注入、密码明文 `print`、跨域写死 IP 等问题。本仓库是整理并补全后的可运行版本，问题清单与修复说明见 [docs/项目说明书.md](docs/项目说明书.md)。
 
 ![登录后的首页](docs/screenshots/home-logged-in.jpg)
+
+| 商品列表 | 购物车 |
+| --- | --- |
+| ![商品列表](docs/screenshots/products.jpg) | ![购物车](docs/screenshots/cart.jpg) |
 
 | 登录 | 注册 |
 | --- | --- |
@@ -20,7 +24,7 @@
 | --- | --- |
 | 前端 | Vue 3（Composition API）、Vue Router 4（history 模式）、Element Plus、Bulma、Axios |
 | 后端 | Python 3.12、Flask 3.1、Flask-Cors、mysql-connector-python（连接池） |
-| 数据库 | MySQL 8（库 `user_acc`，表 `users`） |
+| 数据库 | MySQL 8（库 `user_acc`，表 `users` / `products` / `cart_items`） |
 | 工具链 | Vue CLI 5 / webpack、npm、python-dotenv |
 
 ## 二、目录结构
@@ -32,14 +36,19 @@ HTML&JS/
 │  ├─ app.py                Flask 应用工厂：蓝图、CORS、安全响应头、托管前端
 │  ├─ config.py             配置（优先读 .env / 环境变量）
 │  ├─ db.py                 MySQL 连接池封装
-│  ├─ api/auth.py           注册 / 登录 / 退出 / 当前用户 接口
-│  ├─ schema.sql            建库建表脚本
+│  ├─ api/auth.py           注册 / 登录 / 退出 / 当前用户
+│  ├─ api/products.py       商品列表 / 详情 / 分类
+│  ├─ api/cart.py           购物车增删改查
+│  ├─ schema.sql            建库建表 + 演示数据（可重复执行）
+│  ├─ migrations/           已有数据库的增量升级脚本
 │  ├─ requirements.txt      Python 依赖
 │  └─ .env.example          配置样例（复制成 .env 再改）
 ├─ front/                   前端（Vue 3 + Vue CLI）
 │  ├─ vue.config.js         开发服务器 + /api 代理
+│  ├─ public/img/products/  演示商品图
 │  └─ src/
-│     ├─ components/        MyIndex.vue（首页）/ MyLogin.vue / MyReg.vue
+│     ├─ components/        NavBar / MyIndex（首页）/ ProductList / Cart / MyLogin / MyReg
+│     ├─ store/cart.js      购物车状态（与后端同步）
 │     ├─ api/index.js       Axios 实例（相对路径 + 带 Cookie）
 │     ├─ auth.js            登录态（当前用户）
 │     └─ router/index.js    路由 + 页面标题
@@ -70,8 +79,14 @@ npm install
 ### 3. 配置数据库
 
 ```powershell
-# 建库建表（会创建 user_acc 库和 users 表）
+# 建库建表 + 写入 10 条演示商品（脚本可重复执行，不会重复插数据）
 mysql -u root -p < back\schema.sql
+```
+
+如果 `user_acc` 里已经有 `users` 表（也就是原来的老库），不用重建，执行增量脚本即可：
+
+```powershell
+mysql -u root -p user_acc < back\migrations\001_products_cart.sql
 ```
 
 然后把 `back\.env.example` 复制为 `back\.env`，按自己机器改：
@@ -124,8 +139,16 @@ python main.py
 | POST | `/api/login` | 登录，写 Session Cookie | 200 |
 | POST | `/api/logout` | 退出登录 | 200 |
 | GET | `/api/me` | 当前登录用户（未登录返回 401） | 200 |
+| GET | `/api/products` | 商品列表，支持 `category` / `q` / `limit` / `offset` | 200 |
+| GET | `/api/products/categories` | 分类及各分类商品数 | 200 |
+| GET | `/api/products/:id` | 商品详情 | 200 |
+| GET | `/api/cart` | 购物车（明细 + 件数 + 合计） | 200 |
+| POST | `/api/cart` | 加入购物车，body `{product_id, quantity}` | 200 |
+| PUT | `/api/cart/:id` | 改数量（`quantity<=0` 即删除） | 200 |
+| DELETE | `/api/cart/:id` | 删除某一行 | 200 |
+| DELETE | `/api/cart` | 清空购物车 | 200 |
 
-约定：业务错误统一返回 `{code, msg}` 且 HTTP 状态码同步（400 参数不合法 / 401 未登录 / 409 用户名已存在 / 500 服务器错误）。
+约定：业务错误统一返回 `{code, msg}` 且 HTTP 状态码同步（400 参数不合法 / 401 未登录 / 404 商品或购物车行不存在 / 409 用户名已存在 / 500 服务器错误）。购物车接口全部要求登录，且只能操作自己的数据。
 
 ## 六、常见问题
 
@@ -157,4 +180,6 @@ Vue Router 用了 history 模式，需要服务端把所有未知路径回退到
 - 后端按 `config / db / api / app` 分层，`create_app()` 工厂便于测试与切换配置。
 - 所有 SQL 均为参数化查询；密码使用 Werkzeug 的 `generate_password_hash`（scrypt）存储。
 - 登录态用 Flask Session（HttpOnly Cookie），前端不存 token。
+- 购物车用 `cart_items` 表，`UNIQUE (user_id, product_id)` 保证一人一品只有一行；加入和改数量时都会按 `stock` 夹取上限。
+- 商品筛选（分类、关键词）全部写在 URL query 里，刷新、分享链接、浏览器前进后退都能保持状态。
 - 生产模式由 Flask 直接托管 `front/dist`，因此单端口即可演示给面试官或同学。
