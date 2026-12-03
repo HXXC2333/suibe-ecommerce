@@ -1,0 +1,166 @@
+/* 轮播容器 */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    margin: 2rem auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* 轮播视口 */
+.carousel-viewport {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 宽高比 */
+}
+
+/* 轮播列表 */
+.carousel-list {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease-in-out;
+}
+
+/* 轮播幻灯片 */
+.carousel-slide {
+    position: relative;
+    flex: 0 0 100%;
+    min-width: 100%;
+}
+
+/* 幻灯片图片 */
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 幻灯片内容覆盖层 */
+.slide-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    color: white;
+}
+
+/* 幻灯片标题 */
+.slide-title {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* 幻灯片描述 */
+.slide-description {
+    margin: 0;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* 轮播指示器 */
+.carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 10;
+}
+
+/* 指示器按钮 */
+.carousel-indicators button {
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* 活动指示器 */
+.carousel-indicators button.active {
+    background: white;
+    transform: scale(1.2);
+}
+
+/* 轮播控制按钮 */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s, background 0.3s;
+    z-index: 10;
+}
+
+/* 悬停效果 */
+.carousel-btn:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* 上一个按钮 */
+.carousel-btn.prev {
+    left: 20px;
+}
+
+/* 下一个按钮 */
+.carousel-btn.next {
+    right: 20px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .slide-overlay {
+        padding: 1.2rem;
+    }
+
+    .slide-title {
+        font-size: 1.5rem;
+    }
+
+    .slide-description {
+        font-size: 0.9rem;
+    }
+
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .slide-overlay {
+        padding: 0.8rem;
+    }
+
+    .slide-title {
+        font-size: 1.2rem;
+    }
+
+    .carousel-indicators button {
+        width: 8px;
+        height: 8px;
+    }
+}

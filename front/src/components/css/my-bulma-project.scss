@@ -1,0 +1,25 @@
+// Set your brand colors
+$green: #1ce1cb;
+$link: #0b54dc;
+$brown: #7a7a7f;
+$beige-light: #d0d1cd;
+$beige-lighter: #eff0eb;
+
+
+
+
+
+// Path to Bulma's sass folder
+@use "bulma/sass" with (
+  $family-primary: '"Nunito", sans-serif',
+  $dark: $brown,
+  $grey-light: $beige-light,
+  $primary: $green,
+  $link: $link,
+  $control-border-width: 2px,
+  $input-shadow: none,
+
+);
+
+// Import the Google Font
+@import url("https://fonts.googleapis.com/css?family=Nunito:400,700");

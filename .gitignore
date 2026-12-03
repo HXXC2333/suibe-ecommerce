@@ -1,0 +1,37 @@
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+front/dist/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# 配置与密钥
+.env
+.env.local
+!.env.example
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 归档与临时文件
+_archive/
+temp/*.zip
+
+# 本机工具产物（DSH 沙箱权限修复记录等）
+.dsh-acl-report/

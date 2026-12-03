@@ -1,0 +1,29 @@
+/* 导航栏搜索框样式 */
+.navbar-center {
+    float:left;
+    left: 50%;
+    transform: translateX(-50%);
+    position: relative;
+    width: 750px;
+
+}
+
+.search-container {
+    left: 50%;
+    transform: translateX(-80%);
+    position: relative;
+    top: 15%;
+    width: 75%;
+}
+
+/* 确保在小屏幕上导航栏元素堆叠 */
+@media screen and (max-width: 768px) {
+    .navbar-center {
+        justify-content: flex-start;
+        padding: 0.5rem 1rem;
+    }
+
+    .search-container {
+        max-width: none;
+    }
+}

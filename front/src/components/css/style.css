@@ -1,0 +1,153 @@
+
+/*导航栏*/
+.navbar-dropdown {
+    z-index: 5555;
+}
+
+#navbar2 {
+    z-index: 10;
+}
+
+.is-gapless{
+    height: 550px;
+}
+/*左侧图片*/
+.is-one-quarter{
+    position: relative;
+    top: 40px;
+    left: 10%;
+}
+
+body .custom-box1 {
+    background: #1809ac; /* 橙色 */
+    color: white; /* 文字颜色 */
+    height: 100px;
+    line-height: 60px;
+}
+
+body .custom-box2 {
+    background: #0875d8; /* 橙色 */
+    color: white; /* 文字颜色 */
+    height: 100px;
+    line-height: 60px;
+}
+
+body .custom-box3 {
+    background: #16efe7; /* 橙色 */
+    color: white; /* 文字颜色 */
+    height: 100px;
+    line-height: 60px;
+}
+
+body .custom-box4 {
+    background: #dcf424; /* 橙色 */
+    color: white; /* 文字颜色 */
+    height: 100px;
+    line-height: 60px;
+}
+
+/*猜你喜欢*/
+.likes{
+    height:50px;
+}
+
+.block.likes .fa-thumbs-up {
+    font-size: 24px; /* 图标尺寸 */
+    color: #e41d1d; /* 图标颜色 */
+    margin-right: 8px; /* 图标与文字间距 */
+}
+.block.likes strong {
+    font-size: 22px; /* 文字尺寸 */
+    font-weight: 600; /* 文字粗细 */
+    vertical-align: middle; /* 垂直对齐 */
+    color: #b2424f;
+}
+.block.likes p{
+    font-size: 16px;
+    color: #e30d0d;
+}
+.block.likes {
+    padding: 12px 0; /* 整体内边距 */
+}
+
+/*商品*/
+.goods{
+    /* 原来写死 height:420px，一换行就被裁掉，改成随内容撑开 */
+    height: auto;
+    width: 100%;
+    display: flex;          /* 启用弹性布局 */
+    justify-content: space-between; /* 均匀分布元素 */
+    flex-wrap: wrap;        /* 允许换行 */
+    padding-bottom: 20px;
+}
+
+.custom-box5{
+    width:250px;
+    height:auto;
+    min-height:300px;
+    margin: 10px 8px 15px 8px;
+
+}
+.custom-box5 h{
+    color: #ff0122;
+}
+.custom-box5 strong{
+    color: #ff0122;
+    font-size: 22px;
+}
+
+.custom-box6{
+    width:250px;
+    height:auto;
+    min-height:300px;
+    margin: 10px 8px 15px 8px;
+}
+.custom-box6 h{
+    color: #ff0122;
+}
+.custom-box6 strong{
+    color: #ff0122;
+    font-size: 22px;
+}
+
+.custom-box7{
+    width:250px;
+    height:auto;
+    min-height:300px;
+    margin: 10px 8px 15px 8px;
+}
+.custom-box7 h{
+    color: #ff0122;
+}
+.custom-box7 strong{
+    color: #ff0122;
+    font-size: 22px;
+}
+
+.custom-box8{
+    width:250px;
+    height:auto;
+    min-height:300px;
+    margin: 10px 8px 15px 8px;
+}
+.custom-box8 h{
+    color: #ff0122;
+}
+.custom-box8 strong{
+    color: #ff0122;
+    font-size: 22px;
+}
+
+.custom-box9{
+    width:250px;
+    height:auto;
+    min-height:300px;
+    margin: 10px 8px 15px 8px;
+}
+.custom-box9 h{
+    color: #ff0122;
+}
+.custom-box9 strong{
+    color: #ff0122;
+    font-size: 22px;
+}
